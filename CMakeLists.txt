@@ -27,7 +27,10 @@ include_directories(
 )
 
 add_library(${PROJECT_NAME} SHARED src/ddynamic_reconfigure.cpp)
-ament_target_dependencies(${PROJECT_NAME} rclcpp rclcpp_lifecycle)
+target_link_libraries(${PROJECT_NAME}
+  rclcpp::rclcpp
+  rclcpp_lifecycle::rclcpp_lifecycle
+)
 target_link_libraries(${PROJECT_NAME})
 
 add_executable(fake_dynamic_reconfigure_server test/fake_dynamic_reconfigure_server.cpp)
