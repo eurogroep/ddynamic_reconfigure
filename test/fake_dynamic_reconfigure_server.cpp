@@ -43,8 +43,11 @@ void callback()
 int main(int argc, char** argv)
 {
   rclcpp::init(argc, argv);
+  rclcpp::executors::SingleThreadedExecutor executor;
 
   auto node = std::make_shared<rclcpp::Node>("fake_dynamic_reconfigure");
+  executor.add_node(node);
+
   auto lifecycle_node = std::make_shared<rclcpp_lifecycle::LifecycleNode>("fake_dynamic_reconfigure");
   {
     double double_test = 0.0;
@@ -74,7 +77,7 @@ int main(int argc, char** argv)
 
     while (rclcpp::ok())
     {
-      rclcpp::spin_some(node);
+      executor.spin_some();
       std::cout << "double_test " << double_test << std::endl;
       std::cout << "double_range_test (0..10) " << double_range << std::endl;
       std::cout << "int_test " << int_test << std::endl;
