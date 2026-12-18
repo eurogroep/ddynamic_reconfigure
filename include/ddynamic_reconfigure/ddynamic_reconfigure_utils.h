@@ -101,7 +101,7 @@ ParamT declare_parameter_if_not_declared(
   }
   else
   {
-    ParamT param_value;
+    ParamT param_value = default_value;
     node->get_parameter(param_name, param_value);
     return param_value;
   }
